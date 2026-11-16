@@ -199,6 +199,46 @@ export default function ContactoPage() {
           </div>
         </section>
 
+        {/* Contenido único: proceso de cotización */}
+        <section className="bg-gray-50 py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-extrabold text-gray-900 text-center">
+              ¿Cómo funciona el proceso de cotización?
+            </h2>
+            <p className="mt-3 text-gray-600 text-center max-w-2xl mx-auto">
+              Desde tu primer mensaje hasta el inicio del servicio, el proceso
+              toma normalmente entre 3 y 7 días hábiles.
+            </p>
+            <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ["1. Solicitud", "Completas el formulario o nos escribes por WhatsApp indicando el tipo de inmueble, metraje aproximado y distrito."],
+                ["2. Visita técnica gratuita", "Un supervisor visita tu sede en Lima, evalúa superficies, horarios y puntos críticos, y levanta un diagnóstico."],
+                ["3. Propuesta técnico-económica", "En 24 a 48 horas recibes la propuesta con número de operarios, turnos, insumos, maquinaria y precio mensual."],
+                ["4. Inicio del servicio", "Firmado el contrato, presentamos al personal con su documentación (SCTR, antecedentes) e iniciamos operaciones."],
+              ].map(([t, d]) => (
+                <li key={t} className="rounded-2xl bg-white border border-gray-200 p-6 shadow-sm">
+                  <h3 className="font-bold text-primary-dark">{t}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{d}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-14 grid gap-6 lg:grid-cols-2">
+              {[
+                ["¿Qué datos necesito para pedir una cotización?", "Razón social o RUC, dirección de la sede, metros cuadrados aproximados, número de colaboradores, horario deseado y tipo de servicio (limpieza diaria, saneamiento ambiental o mantenimiento)."],
+                ["¿La visita técnica tiene algún costo?", "No. La visita técnica y la propuesta son gratuitas y sin compromiso para empresas en Lima Metropolitana y Callao."],
+                ["¿Atienden empresas fuera de Lima?", "Sí. Coordinamos servicios en Arequipa, Trujillo, Piura, Ica, Huaraz y otras ciudades; en ese caso la evaluación inicial puede hacerse por videollamada con planos y fotografías."],
+                ["¿Cuál es el horario de atención comercial?", "Lunes a viernes de 8:00 a.m. a 6:00 p.m. y sábados de 9:00 a.m. a 1:00 p.m. Las operaciones de limpieza se programan 24/7 según la necesidad del cliente."],
+              ].map(([q, a]) => (
+                <div key={q} className="rounded-2xl bg-white border border-gray-200 p-6">
+                  <h3 className="font-bold text-gray-900">{q}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Formulario */}
         <Contact />
 

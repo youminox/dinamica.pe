@@ -73,6 +73,137 @@ export default function ServiciosPage() {
             ))}
           </div>
 
+          {/* Contenido único: modalidades de contratación */}
+          <section className="mt-20">
+            <h2 className="text-3xl font-extrabold text-gray-900 text-center">
+              Modalidades de Contratación del Servicio de Limpieza
+            </h2>
+            <p className="mt-4 text-gray-600 max-w-3xl mx-auto text-center">
+              Cada empresa tiene un volumen de tránsito, un horario y un tipo de
+              infraestructura distinto. Por eso estructuramos el servicio en
+              cuatro modalidades que pueden combinarse dentro de un mismo
+              contrato corporativo.
+            </p>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  t: "Personal Fijo Mensual",
+                  d: "Operarios destacados de forma permanente en tu sede, en turnos de mañana, tarde o noche, con reemplazo garantizado ante faltas o vacaciones.",
+                },
+                {
+                  t: "Day Porter",
+                  d: "Mantenimiento diurno discreto de recepciones, salas de reuniones y baños ejecutivos mientras tu equipo trabaja y recibe clientes.",
+                },
+                {
+                  t: "Limpieza Profunda Programada",
+                  d: "Intervenciones mensuales o trimestrales: lavado de alfombras y tapices, cristalería en altura, pulido y sellado de pisos.",
+                },
+                {
+                  t: "Servicios Puntuales",
+                  d: "Limpieza post-obra, mudanzas de oficina, preparación para auditorías, eventos corporativos y contingencias sanitarias.",
+                },
+              ].map((m) => (
+                <div
+                  key={m.t}
+                  className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6"
+                >
+                  <h3 className="text-lg font-bold text-primary-dark">{m.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-600">
+                    {m.d}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Contenido único: qué incluye el contrato */}
+          <section className="mt-20 grid gap-10 lg:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-extrabold text-gray-900">
+                ¿Qué incluye un contrato corporativo con DINÁMICA?
+              </h2>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                Todos nuestros servicios se entregan bajo un esquema formal que
+                elimina cualquier contingencia laboral o tributaria para tu
+                empresa. El precio mensual cotizado incluye:
+              </p>
+              <ul className="mt-6 space-y-3 text-gray-700">
+                {[
+                  "Personal 100% en planilla con CTS, gratificaciones, EsSalud y vacaciones.",
+                  "Seguro Complementario de Trabajo de Riesgo (SCTR) Salud y Pensión vigente.",
+                  "Uniformes corporativos, fotocheck y Equipos de Protección Personal (EPP).",
+                  "Insumos con registro sanitario DIGESA y fichas técnicas MSDS.",
+                  "Maquinaria: aspiradoras HEPA, lustradoras, fregadoras e hidrolavadoras.",
+                  "Supervisor de zona con visitas periódicas y checklist digital.",
+                  "Informe mensual de cumplimiento y documentación laboral para auditorías.",
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="text-3xl font-extrabold text-gray-900">
+                Sectores que atendemos
+              </h2>
+              <p className="mt-4 text-gray-600 leading-relaxed">
+                Adaptamos protocolos, frecuencias e insumos según la actividad
+                de cada cliente:
+              </p>
+              <dl className="mt-6 space-y-4">
+                {[
+                  ["Oficinas corporativas y call centers", "Desinfección de estaciones de trabajo, equipos compartidos y áreas comunes de alta densidad."],
+                  ["Clínicas y centros médicos", "Bioseguridad, zonificación por áreas críticas y manejo de residuos."],
+                  ["Colegios, institutos y universidades", "Rotación en cambios de turno y limpieza de aulas, laboratorios y auditorios."],
+                  ["Almacenes, plantas y centros logísticos", "Limpieza mecanizada, control de polvo industrial y cumplimiento SST."],
+                  ["Embajadas, bancos y estudios jurídicos", "Personal con verificación de antecedentes y protocolos de confidencialidad."],
+                ].map(([t, d]) => (
+                  <div key={t} className="rounded-xl border border-gray-100 p-4">
+                    <dt className="font-bold text-gray-900">{t}</dt>
+                    <dd className="mt-1 text-sm text-gray-600">{d}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+
+          {/* Contenido único: cobertura */}
+          <section className="mt-20 rounded-3xl border border-gray-200 p-8 sm:p-10">
+            <h2 className="text-2xl font-extrabold text-gray-900">
+              Cobertura de nuestros servicios en Lima y regiones
+            </h2>
+            <p className="mt-3 text-gray-600">
+              Operamos desde nuestra sede en Santiago de Surco y atendemos
+              empresas en los principales distritos empresariales de Lima y en
+              ciudades del interior del país:
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-sm">
+              {[
+                ["Santiago de Surco", "servicio-de-limpieza-de-oficinas-en-santiago-de-surco"],
+                ["San Isidro", "limpieza-de-oficinas-corporativas-en-san-isidro"],
+                ["Miraflores", "empresa-de-limpieza-para-oficinas-y-locales-en-miraflores"],
+                ["San Borja", "limpieza-de-oficinas-y-centros-medicos-en-san-borja"],
+                ["La Molina", "servicio-de-limpieza-para-empresas-y-colegios-en-la-molina"],
+                ["Magdalena", "limpieza-de-edificios-corporativos-y-oficinas-en-magdalena"],
+                ["Ate", "limpieza-industrial-y-de-oficinas-administrativas-en-ate"],
+                ["Callao", "limpieza-de-oficinas-logisticas-y-almacenes-en-el-callao"],
+                ["Arequipa", "servicio-de-limpieza-de-oficinas-y-empresas-en-arequipa"],
+                ["Trujillo", "empresa-de-limpieza-para-oficinas-e-industrias-en-trujillo"],
+                ["Piura", "limpieza-de-oficinas-y-empresas-en-piura-saneamiento-y-mantenimiento"],
+              ].map(([n, s]) => (
+                <Link
+                  key={s}
+                  href={`/blog/${s}/`}
+                  className="rounded-full bg-primary/10 px-4 py-1.5 font-semibold text-primary hover:bg-primary hover:text-white transition"
+                >
+                  {n}
+                </Link>
+              ))}
+            </div>
+          </section>
+
           <div className="mt-20 text-center bg-gradient-to-br from-primary-dark to-primary rounded-3xl p-10 sm:p-14 text-white shadow-xl">
             <h2 className="text-3xl font-extrabold mb-4">
               ¿Listo para elevar el estándar de limpieza en tu oficina?
