@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { content } from "@/content/content";
+import AmazonClickTracker from "./AmazonClickTracker";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -175,6 +176,7 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased">
         {children}
+              <AmazonClickTracker />
       </body>
     </html>
   );
