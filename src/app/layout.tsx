@@ -15,9 +15,6 @@ export const metadata: Metadata = {
   description: content.seo.description,
   keywords: content.seo.keywords,
   metadataBase: new URL(content.company.website),
-  alternates: {
-    canonical: "https://dinamica.pe/",
-  },
   icons: {
     icon: [
       { url: "/favicon.png", sizes: "32x32", type: "image/png" },
@@ -51,6 +48,71 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const organizationGraph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": "https://dinamica.pe/#organization",
+        name: content.company.name,
+        legalName: content.company.legalName,
+        description: content.seo.description,
+        url: "https://dinamica.pe/",
+        telephone: "+51981561681",
+        email: content.company.email,
+        logo: "https://dinamica.pe/logo-dinamica.png",
+        image: "https://dinamica.pe/hero-image.png",
+        taxID: content.company.ruc,
+        foundingDate: "2015",
+        sameAs: [
+          "https://proflimsa.pe/",
+          "https://carloslingan.pe/",
+          "https://charlielingan.com/es",
+        ],
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
+          addressLocality: "Santiago de Surco",
+          addressRegion: "Lima",
+          postalCode: "15038",
+          addressCountry: "PE",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: -12.1068,
+          longitude: -76.9774,
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+          ],
+          opens: "08:00",
+          closes: "18:00",
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "Perú",
+        },
+        priceRange: "$$",
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dinamica.pe/#website",
+        url: "https://dinamica.pe/",
+        name: "DINÁMICA — Servicio de Limpieza para Oficinas y Empresas",
+        inLanguage: "es-PE",
+        publisher: { "@id": "https://dinamica.pe/#organization" },
+      },
+    ],
+  };
+
   return (
     <html lang="es" className={inter.variable}>
       <head>
@@ -62,15 +124,6 @@ export default function RootLayout({
           crossOrigin="anonymous"
         ></script>
 
-        {/* Preload hero image for fast LCP */}
-        <link
-          rel="preload"
-          as="image"
-          href="/hero-image.webp"
-          type="image/webp"
-          fetchPriority="high"
-        />
-
         {/* Preconnect to third-party origins */}
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link
@@ -79,104 +132,17 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        {/* Schema: LocalBusiness */}
+        {/* Schema: Organization/LocalBusiness + WebSite */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "LocalBusiness",
-              "@id": "https://dinamica.pe/#organization",
-              name: content.company.name,
-              legalName: content.company.legalName,
-              description: content.seo.description,
-              url: content.company.website,
-              telephone: "+51981561681",
-              email: content.company.email,
-              logo: "https://dinamica.pe/logo-dinamica.png",
-              image: "https://dinamica.pe/hero-image.png",
-              taxID: content.company.ruc,
-              address: {
-                "@type": "PostalAddress",
-                streetAddress:
-                  "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
-                addressLocality: "Santiago de Surco",
-                addressRegion: "Lima",
-                postalCode: "15038",
-                addressCountry: "PE",
-              },
-              geo: {
-                "@type": "GeoCoordinates",
-                latitude: -12.1068,
-                longitude: -76.9774,
-              },
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday",
-                  "Tuesday",
-                  "Wednesday",
-                  "Thursday",
-                  "Friday",
-                  "Saturday",
-                ],
-                opens: "08:00",
-                closes: "18:00",
-              },
-              areaServed: {
-                "@type": "Country",
-                name: "Perú",
-              },
-              priceRange: "$$",
-            }),
-          }}
-        />
-
-        {/* Schema: Services */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "Service",
-                serviceType: "Servicio de Limpieza para Oficinas",
-                provider: { "@id": "https://dinamica.pe/#organization" },
-                name: "Limpieza Profesional para Oficinas y Empresas",
-                description:
-                  "Servicio especializado de limpieza para oficinas corporativas, call centers, embajadas, colegios y edificios empresariales en Lima y todo el Perú.",
-                areaServed: { "@type": "Country", name: "Perú" },
-                url: "https://dinamica.pe/servicios/limpieza-para-empresas/",
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "Service",
-                serviceType: "Saneamiento Ambiental",
-                provider: { "@id": "https://dinamica.pe/#organization" },
-                name: "Saneamiento Ambiental y Desinfección de Oficinas",
-                description:
-                  "Desinfección profesional de ambientes, fumigación, desratización y limpieza de reservorios con insumos autorizados por DIGESA.",
-                areaServed: { "@type": "Country", name: "Perú" },
-                url: "https://dinamica.pe/servicios/saneamiento-ambiental/",
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "Service",
-                serviceType: "Mantenimiento Integral",
-                provider: { "@id": "https://dinamica.pe/#organization" },
-                name: "Mantenimiento Integral de Oficinas e Instalaciones",
-                description:
-                  "Mantenimiento preventivo y correctivo en electricidad, instalaciones sanitarias, pintura corporativa, luminarias y cerrajería.",
-                areaServed: { "@type": "Country", name: "Perú" },
-                url: "https://dinamica.pe/servicios/mantenimiento-integral/",
-              },
-            ]),
+            __html: JSON.stringify(organizationGraph),
           }}
         />
       </head>
       <body className="font-sans antialiased">
         {children}
-              <AmazonClickTracker />
+        <AmazonClickTracker />
       </body>
     </html>
   );

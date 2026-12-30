@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -13,36 +14,87 @@ export const metadata: Metadata = {
   },
 };
 
+const CONTACTO_FAQS: Array<[string, string]> = [
+  [
+    "¿Qué datos necesito para pedir una cotización?",
+    "Razón social o RUC, dirección de la sede, metros cuadrados aproximados, número de colaboradores, horario deseado y tipo de servicio (limpieza diaria, saneamiento ambiental o mantenimiento).",
+  ],
+  [
+    "¿La visita técnica tiene algún costo?",
+    "No. La visita técnica y la propuesta son gratuitas y sin compromiso para empresas en Lima Metropolitana y Callao.",
+  ],
+  [
+    "¿Atienden empresas fuera de Lima?",
+    "Sí. Coordinamos servicios en Arequipa, Trujillo, Piura, Ica, Huaraz y otras ciudades; en ese caso la evaluación inicial puede hacerse por videollamada con planos y fotografías.",
+  ],
+  [
+    "¿Cuál es el horario de atención comercial?",
+    "Lunes a viernes de 8:00 a.m. a 6:00 p.m. y sábados de 9:00 a.m. a 1:00 p.m. Las operaciones de limpieza se programan 24/7 según la necesidad del cliente.",
+  ],
+];
+
 export default function ContactoPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Contacto y Cotizaciones - DINAMICA SERVICIO DE LIMPIEZA SAC",
-    description:
-      "Página de contacto para solicitar cotizaciones de servicios de limpieza de oficinas y saneamiento ambiental.",
-    url: "https://dinamica.pe/contacto/",
-    mainEntity: {
-      "@type": "Organization",
-      name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
-      taxID: "20612233161",
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: "+51-981-561-681",
-          contactType: "customer service",
-          email: "info@dinamica.pe",
-          availableLanguage: "es",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        name: "Contacto y Cotizaciones - DINAMICA SERVICIO DE LIMPIEZA SAC",
+        description:
+          "Página de contacto para solicitar cotizaciones de servicios de limpieza de oficinas y saneamiento ambiental.",
+        url: "https://dinamica.pe/contacto/",
+        mainEntity: {
+          "@type": "Organization",
+          name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
+          taxID: "20612233161",
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              telephone: "+51-981-561-681",
+              contactType: "customer service",
+              email: "info@dinamica.pe",
+              availableLanguage: "es",
+            },
+          ],
+          address: {
+            "@type": "PostalAddress",
+            streetAddress:
+              "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
+            addressLocality: "Santiago de Surco",
+            addressRegion: "Lima",
+            addressCountry: "PE",
+          },
         },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress:
-          "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
-        addressLocality: "Santiago de Surco",
-        addressRegion: "Lima",
-        addressCountry: "PE",
       },
-    },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: "https://dinamica.pe/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Contacto",
+            item: "https://dinamica.pe/contacto/",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: CONTACTO_FAQS.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: a,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -54,8 +106,16 @@ export default function ContactoPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-gray-500 flex items-center gap-2">
+            <Link href="/" className="hover:text-primary transition">Inicio</Link>
+            <span>/</span>
+            <span className="font-semibold text-gray-800">Contacto</span>
+          </nav>
+        </div>
+
         {/* Hero Section */}
-        <section className="bg-white py-14 text-center">
+        <section className="bg-white py-12 text-center">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-4">
               Atención Inmediata B2B

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BLOG_POSTS, type BlogPost } from "@/content/blog-posts";
@@ -35,13 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Artículo no encontrado | DINÁMICA" };
   }
 
+  const metaTitle = post.seoTitle || `${post.title} | DINÁMICA`;
+
   return {
-    title: `${post.title} | DINÁMICA`,
+    title: metaTitle,
     description: post.excerpt,
     ...(post.keywords ? { keywords: post.keywords } : {}),
     alternates: { canonical: `https://dinamica.pe/blog/${post.slug}/` },
     openGraph: {
-      title: post.title,
+      title: metaTitle,
       description: post.excerpt,
       url: `https://dinamica.pe/blog/${post.slug}/`,
       images: [{ url: post.imageUrl, width: 1200, height: 630 }],
@@ -49,6 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: "es_PE",
       siteName: "DINAMICA SERVICIO DE LIMPIEZA SAC",
       publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt || post.publishedAt,
       authors: ["DINAMICA SERVICIO DE LIMPIEZA SAC"],
     },
   };
@@ -68,14 +72,63 @@ export default async function BlogSlugPage({ params }: Props) {
 
   const recentPosts = BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 5);
   const cleanHtml = sanitizeWpContent(post.content);
+  const canonicalUrl = `https://dinamica.pe/blog/${post.slug}/`;
+  const modifiedDate = post.updatedAt || post.publishedAt;
+  const isGeoLanding = Boolean(post.districtName);
 
-  const blogPostingSchema = {
+  const breadcrumbNode = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: "https://dinamica.pe/",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Blog",
+        item: "https://dinamica.pe/blog/",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: post.categoryName,
+        item: `https://dinamica.pe/blog/?categoria=${post.categorySlug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: post.districtName || post.title,
+        item: canonicalUrl,
+      },
+    ],
+  };
+
+  const faqNode =
+    post.faqs && post.faqs.length > 0
+      ? {
+          "@type": "FAQPage",
+          mainEntity: post.faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
+  const blogPostingNode = {
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
     ...(post.keywords ? { keywords: post.keywords.join(", ") } : {}),
     image: `https://dinamica.pe${post.imageUrl}`,
     datePublished: post.publishedAt,
+    dateModified: modifiedDate,
     author: [
       {
         "@type": "Person",
@@ -86,7 +139,7 @@ export default async function BlogSlugPage({ params }: Props) {
       {
         "@type": "Organization",
         name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
-        url: "https://dinamica.pe",
+        url: "https://dinamica.pe/",
       },
     ],
     publisher: {
@@ -99,39 +152,56 @@ export default async function BlogSlugPage({ params }: Props) {
     },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://dinamica.pe/blog/${post.slug}/`,
+      "@id": canonicalUrl,
     },
   };
 
-  const jsonLd = post.districtName
-    ? {
-        "@context": "https://schema.org",
-        "@graph": [
-          blogPostingSchema,
-          {
-            "@type": "Service",
-            name: post.title,
-            description: post.excerpt,
-            provider: {
-              "@type": "LocalBusiness",
-              "@id": "https://dinamica.pe/#organization",
-              name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
-            },
-            areaServed: {
-              "@type": "AdministrativeArea",
-              name:
-                post.categorySlug === "ciudades-del-peru"
-                  ? `${post.districtName}, Perú`
-                  : `${post.districtName}, Lima, Perú`,
-            },
-            serviceType: `Servicio de Limpieza de Oficinas y Empresas en ${post.districtName}`,
+  const geoGraph = post.districtName
+    ? [
+        {
+          "@type": "Service",
+          name: post.title,
+          url: canonicalUrl,
+          description: post.excerpt,
+          provider: {
+            "@type": "LocalBusiness",
+            "@id": "https://dinamica.pe/#organization",
+            name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
+            url: "https://dinamica.pe/",
           },
-        ],
-      }
-    : {
-        "@context": "https://schema.org",
-        ...blogPostingSchema,
-      };
+          areaServed: {
+            "@type": "AdministrativeArea",
+            name:
+              post.categorySlug === "ciudades-del-peru"
+                ? `${post.districtName}, Perú`
+                : `${post.districtName}, Lima, Perú`,
+          },
+          serviceType: `Servicio de Limpieza de Oficinas y Empresas en ${post.districtName}`,
+          offers: {
+            "@type": "Offer",
+            availability: "https://schema.org/InStock",
+            url: "https://dinamica.pe/contacto/",
+          },
+        },
+        {
+          "@type": "WebPage",
+          "@id": canonicalUrl,
+          url: canonicalUrl,
+          name: post.title,
+          description: post.excerpt,
+          datePublished: post.publishedAt,
+          dateModified: modifiedDate,
+          inLanguage: "es-PE",
+        },
+        breadcrumbNode,
+        ...(faqNode ? [faqNode] : []),
+      ]
+    : [blogPostingNode, breadcrumbNode, ...(faqNode ? [faqNode] : [])];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": geoGraph,
+  };
 
   return (
     <>
@@ -148,9 +218,34 @@ export default async function BlogSlugPage({ params }: Props) {
           <div className="lg:flex lg:gap-12">
             {/* Main article */}
             <article className="min-w-0 flex-1 lg:max-w-3xl">
+              {/* Visible Breadcrumbs */}
+              <nav
+                aria-label="Breadcrumb"
+                className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-gray-500"
+              >
+                <Link href="/" className="hover:text-primary transition">
+                  Inicio
+                </Link>
+                <span>/</span>
+                <Link href="/blog/" className="hover:text-primary transition">
+                  Blog
+                </Link>
+                <span>/</span>
+                <Link
+                  href={`/blog/?categoria=${post.categorySlug}`}
+                  className="hover:text-primary transition"
+                >
+                  {post.categoryName}
+                </Link>
+                <span>/</span>
+                <span className="font-semibold text-gray-800 line-clamp-1">
+                  {post.districtName || post.title}
+                </span>
+              </nav>
+
               <Link
                 href="/blog/"
-                className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-500 transition hover:text-primary"
+                className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-gray-500 transition hover:text-primary"
               >
                 <svg
                   className="h-4 w-4"
@@ -176,7 +271,8 @@ export default async function BlogSlugPage({ params }: Props) {
                   {post.categoryName}
                 </Link>
                 <span className="text-sm text-gray-400">
-                  {new Date(post.publishedAt).toLocaleDateString("es-PE", {
+                  Actualizado:{" "}
+                  {new Date(modifiedDate).toLocaleDateString("es-PE", {
                     day: "numeric",
                     month: "long",
                     year: "numeric",
@@ -193,12 +289,81 @@ export default async function BlogSlugPage({ params }: Props) {
               </h1>
 
               <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 shadow-md">
-                <img
+                <Image
                   src={post.imageUrl}
                   alt={post.title}
-                  className="w-full max-h-[420px] object-cover"
+                  width={1200}
+                  height={675}
+                  priority
+                  className="w-full h-auto max-h-[420px] object-cover"
                 />
               </div>
+
+              {/* Commercial Operational Card for Geo-Local Landing Pages */}
+              {isGeoLanding && (
+                <section className="mt-8 rounded-2xl border border-primary/20 bg-gradient-to-br from-blue-50/90 to-white p-6 shadow-sm">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                      <span className="text-xs font-extrabold uppercase tracking-wider text-primary">
+                        Ficha de Cobertura Operativa
+                      </span>
+                      <h2 className="text-lg font-extrabold text-gray-900 mt-0.5">
+                        Servicio B2B en {post.districtName}
+                      </h2>
+                    </div>
+                    <Link
+                      href="/contacto/"
+                      className="inline-flex items-center justify-center rounded-xl bg-primary px-5 py-2.5 text-xs font-bold text-white hover:bg-primary-dark transition shrink-0"
+                    >
+                      Solicitar Visita Técnica
+                    </Link>
+                  </div>
+                  <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div className="rounded-xl bg-white border border-gray-100 p-3">
+                      <span className="font-bold text-gray-900 block">Planilla y Seguros</span>
+                      <span className="text-gray-600">100% PLAME, SCTR y Vida Ley</span>
+                    </div>
+                    <div className="rounded-xl bg-white border border-gray-100 p-3">
+                      <span className="font-bold text-gray-900 block">Cobertura de Retén</span>
+                      <span className="text-gray-600">
+                        {post.categorySlug === "ciudades-del-peru"
+                          ? "Coordinación local garantizada"
+                          : "Reemplazo rápido desde Surco"}
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-white border border-gray-100 p-3">
+                      <span className="font-bold text-gray-900 block">Certificación</span>
+                      <span className="text-gray-600">DIGESA, MTPE y Ley N° 29783</span>
+                    </div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                    <Link
+                      href="/servicios/limpieza-para-empresas/"
+                      className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+                    >
+                      Limpieza de Oficinas
+                    </Link>
+                    <Link
+                      href="/servicios/fumigacion-y-desinfeccion-de-oficinas/"
+                      className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+                    >
+                      Fumigación DIGESA
+                    </Link>
+                    <Link
+                      href="/servicios/outsourcing-personal-de-limpieza-empresas/"
+                      className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+                    >
+                      Outsourcing MTPE
+                    </Link>
+                    <Link
+                      href="/servicios/limpieza-de-vidrios-y-fachadas-en-altura/"
+                      className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
+                    >
+                      Vidrios en Altura
+                    </Link>
+                  </div>
+                </section>
+              )}
 
               <div
                 className="prose prose-lg prose-gray mt-10 max-w-none
@@ -211,6 +376,31 @@ export default async function BlogSlugPage({ params }: Props) {
                   prose-ul:my-4 prose-li:text-gray-600"
                 dangerouslySetInnerHTML={{ __html: cleanHtml }}
               />
+
+              {/* Visible FAQs section when post.faqs is present */}
+              {post.faqs && post.faqs.length > 0 && (
+                <section className="mt-12 rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-8">
+                  <h2 className="text-2xl font-extrabold text-gray-900 mb-6">
+                    Preguntas Frecuentes
+                    {post.districtName ? ` sobre ${post.districtName}` : ""}
+                  </h2>
+                  <div className="space-y-4">
+                    {post.faqs.map((faq, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl bg-white border border-gray-200 p-5"
+                      >
+                        <h3 className="font-bold text-gray-900 text-base">
+                          {faq.question}
+                        </h3>
+                        <p className="mt-2 text-sm text-gray-600 leading-relaxed">
+                          {faq.answer}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
               {/* Ficha de Administración Ejecutiva y Ecosistema Corporativo */}
               <div className="mt-10 rounded-2xl border border-gray-200 bg-gray-50/80 p-6 shadow-sm">
@@ -250,7 +440,7 @@ export default async function BlogSlugPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
                   >
-                    🏭 PROFLIMSA — Limpieza Industrial y Plantas (+33 años) ↗
+                    PROFLIMSA — Limpieza Industrial y Plantas (+33 años) ↗
                   </a>
                   <a
                     href="https://carloslingan.pe/"
@@ -258,7 +448,7 @@ export default async function BlogSlugPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
                   >
-                    ⚖️ Carlos Lingan &amp; Asociados — Firma de Auditoría (desde 1978) ↗
+                    Carlos Lingan &amp; Asociados — Firma de Auditoría (desde 1978) ↗
                   </a>
                   <a
                     href="https://charlielingan.com/es"
@@ -266,7 +456,7 @@ export default async function BlogSlugPage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="rounded-lg bg-white border border-gray-200 px-3 py-1.5 font-semibold text-gray-700 hover:border-primary hover:text-primary transition"
                   >
-                    💼 CharlieLingan.com ↗
+                    CharlieLingan.com ↗
                   </a>
                 </div>
               </div>
@@ -281,12 +471,12 @@ export default async function BlogSlugPage({ params }: Props) {
                   supervisión permanente e insumos certificados por DIGESA.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row justify-center gap-4">
-                  <a
-                    href="mailto:info@dinamica.pe?subject=Solicitud%20de%20cotizaci%C3%B3n%20-%20Blog%20Din%C3%A1mica"
+                  <Link
+                    href="/contacto/"
                     className="inline-block rounded-xl bg-accent px-6 py-3.5 text-sm font-bold text-gray-900 transition hover:brightness-105"
                   >
                     Solicitar Cotización
-                  </a>
+                  </Link>
                   <a
                     href={`https://wa.me/${content.contact.whatsapp}?text=${encodeURIComponent(
                       content.contact.whatsappMessage

@@ -15,11 +15,94 @@ export const metadata: Metadata = {
 };
 
 export default function ServiciosPage() {
+  const specializedServices = [
+    {
+      title: "Fumigación y Desinfección de Oficinas",
+      href: "/servicios/fumigacion-y-desinfeccion-de-oficinas/",
+      badge: "Certificado DIGESA / INDECI",
+      desc: "Desinfección ULV con amonio cuaternario de 5ta generación, fumigación con gel sin olor y desratización corporativa para inspecciones municipales.",
+    },
+    {
+      title: "Limpieza de Cisternas y Reservorios",
+      href: "/servicios/limpieza-y-desinfeccion-de-cisternas-y-reservorios/",
+      badge: "D.S. N° 022-2001-SA",
+      desc: "Higienización obligatoria cada 6 meses de cisternas y tanques elevados en edificios empresariales, colegios, clínicas y plantas.",
+    },
+    {
+      title: "Lavado de Alfombras y Sillas de Oficina",
+      href: "/servicios/lavado-de-alfombras-y-sillas-de-oficina/",
+      badge: "Inyección-Extracción",
+      desc: "Lavado profundo de alfombras de alto tránsito, sillas ergonómicas, sillones de directorio y rollers en horario nocturno o fin de semana.",
+    },
+    {
+      title: "Limpieza de Vidrios y Fachadas en Altura",
+      href: "/servicios/limpieza-de-vidrios-y-fachadas-en-altura/",
+      badge: "PETAR · SCTR · ANSI",
+      desc: "Limpieza certificada de mamparas, muros cortina y fachadas corporativas con operarios especializados en trabajo en altura.",
+    },
+    {
+      title: "Outsourcing de Personal de Limpieza",
+      href: "/servicios/outsourcing-personal-de-limpieza-empresas/",
+      badge: "MTPE / RENEEIL",
+      desc: "Tercerización formal con personal 100% en planilla PLAME, SCTR, Vida Ley, pólizas RC/Deshonestidad y retén en menos de 2 horas.",
+    },
+  ];
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: "https://dinamica.pe/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Servicios",
+            item: "https://dinamica.pe/servicios/",
+          },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "Servicios de Limpieza, Saneamiento y Mantenimiento Corporativo",
+        itemListElement: [
+          ...content.services.map((s, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: s.title,
+            url: `https://dinamica.pe/servicios/${s.slug}/`,
+          })),
+          ...specializedServices.map((s, idx) => ({
+            "@type": "ListItem",
+            position: content.services.length + idx + 1,
+            name: s.title,
+            url: `https://dinamica.pe${s.href}`,
+          })),
+        ],
+      },
+    ],
+  };
+
   return (
     <>
       <Header />
       <main className="min-h-screen bg-white pt-28 pb-20">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-gray-500 flex items-center gap-2">
+            <Link href="/" className="hover:text-primary transition">Inicio</Link>
+            <span>/</span>
+            <span className="font-semibold text-gray-800">Servicios</span>
+          </nav>
           <div className="text-center mb-16">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-4">
               Soluciones Corporativas B2B
@@ -72,6 +155,44 @@ export default function ServiciosPage() {
               </Link>
             ))}
           </div>
+
+          {/* Servicios Especializados de Alta Demanda Corporativa */}
+          <section className="mt-20">
+            <div className="text-center max-w-3xl mx-auto">
+              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-3">
+                Especialidades Técnicas
+              </span>
+              <h2 className="text-3xl font-extrabold text-gray-900">
+                Servicios Especializados de Alta Demanda Corporativa
+              </h2>
+              <p className="mt-3 text-gray-600">
+                Intervenciones puntuales o programadas con certificación sanitaria,
+                equipos profesionales y cumplimiento normativo para auditorías en Lima y todo el Perú.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {specializedServices.map((srv) => (
+                <Link
+                  key={srv.href}
+                  href={srv.href}
+                  className="group rounded-2xl border border-gray-200 bg-white p-6 transition hover:border-primary/40 hover:shadow-lg flex flex-col"
+                >
+                  <span className="inline-block self-start rounded-full bg-primary/10 px-3 py-1 text-[11px] font-bold text-primary mb-3">
+                    {srv.badge}
+                  </span>
+                  <h3 className="text-lg font-bold text-gray-900 group-hover:text-primary transition-colors">
+                    {srv.title}
+                  </h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed flex-1">
+                    {srv.desc}
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary">
+                    Ver alcance y cotizar &rarr;
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
 
           {/* Contenido único: modalidades de contratación */}
           <section className="mt-20">
@@ -213,12 +334,12 @@ export default function ServiciosPage() {
               recibir una propuesta económica a la medida de tu empresa.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <a
-                href="mailto:info@dinamica.pe?subject=Solicitud%20de%20cotizaci%C3%B3n%20-%20Din%C3%A1mica"
+              <Link
+                href="/contacto/"
                 className="inline-flex items-center justify-center rounded-xl bg-accent px-8 py-4 text-base font-bold text-gray-900 transition-all hover:brightness-105 shadow-lg"
               >
-                info@dinamica.pe
-              </a>
+                Solicitar Cotización
+              </Link>
               <a
                 href={`https://wa.me/${content.contact.whatsapp}?text=${encodeURIComponent(
                   content.contact.whatsappMessage

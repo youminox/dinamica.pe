@@ -1,42 +1,36 @@
-"use client";
+import type { Metadata } from "next";
+import { content } from "@/content/content";
+import HomePageClient from "@/components/HomePageClient";
 
-import { useState } from "react";
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import Experience from "@/components/Experience";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
-import Differentials from "@/components/Differentials";
-import Clients from "@/components/Clients";
-import CTASection from "@/components/CTASection";
-import FAQ from "@/components/FAQ";
-import Careers from "@/components/Careers";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import QuoteModal from "@/components/QuoteModal";
+export const metadata: Metadata = {
+  title: content.seo.title,
+  description: content.seo.description,
+  keywords: content.seo.keywords,
+  alternates: {
+    canonical: "https://dinamica.pe/",
+  },
+  openGraph: {
+    title: content.seo.title,
+    description: content.seo.description,
+    url: "https://dinamica.pe/",
+    siteName: content.company.legalName,
+    images: [{ url: content.seo.ogImage, width: 1200, height: 630 }],
+    locale: "es_PE",
+    type: "website",
+  },
+};
 
 export default function Home() {
-  const [quoteOpen, setQuoteOpen] = useState(false);
-
   return (
     <>
-      <Header onOpenQuote={() => setQuoteOpen(true)} />
-      <main>
-        <Hero onOpenQuote={() => setQuoteOpen(true)} />
-        <Stats />
-        <Experience />
-        <Services />
-        <Process />
-        <Differentials />
-        <Clients />
-        <CTASection onOpenQuote={() => setQuoteOpen(true)} />
-        <FAQ />
-        <Careers />
-        <Contact />
-      </main>
-      <Footer />
-      <QuoteModal open={quoteOpen} onClose={() => setQuoteOpen(false)} />
+      <link
+        rel="preload"
+        as="image"
+        href="/hero-image.webp"
+        type="image/webp"
+        fetchPriority="high"
+      />
+      <HomePageClient />
     </>
   );
 }

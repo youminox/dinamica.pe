@@ -184,6 +184,13 @@ export default function SaneamientoAmbientalPage() {
                 </p>
               </Link>
             </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-2.5 text-xs">
+              <Link href="/servicios/fumigacion-y-desinfeccion-de-oficinas/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Fumigación DIGESA de Oficinas</Link>
+              <Link href="/servicios/limpieza-y-desinfeccion-de-cisternas-y-reservorios/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Cisternas y Reservorios</Link>
+              <Link href="/servicios/lavado-de-alfombras-y-sillas-de-oficina/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Lavado de Alfombras y Sillas</Link>
+              <Link href="/servicios/limpieza-de-vidrios-y-fachadas-en-altura/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Vidrios y Fachadas en Altura</Link>
+              <Link href="/servicios/outsourcing-personal-de-limpieza-empresas/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Outsourcing de Personal MTPE</Link>
+            </div>
           </div>
         </section>
       </main>

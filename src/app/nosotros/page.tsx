@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { content } from "@/content/content";
@@ -23,29 +24,50 @@ export const metadata: Metadata = {
 export default function NosotrosPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": ["AboutPage", "Organization"],
-    name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
-    url: "https://dinamica.pe",
-    logo: "https://dinamica.pe/logo-dinamica.png",
-    description:
-      "Empresa peruana especializada en servicios de limpieza profesional para oficinas, saneamiento ambiental y mantenimiento integral.",
-    taxID: "20612233161",
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+51-981-561-681",
-      email: "info@dinamica.pe",
-      contactType: "customer service",
-      areaServed: "PE",
-      availableLanguage: "es",
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
-      addressLocality: "Santiago de Surco",
-      addressRegion: "Lima",
-      addressCountry: "PE",
-    },
+    "@graph": [
+      {
+        "@type": ["AboutPage", "Organization"],
+        name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
+        url: "https://dinamica.pe/",
+        logo: "https://dinamica.pe/logo-dinamica.png",
+        description:
+          "Empresa peruana especializada en servicios de limpieza profesional para oficinas, saneamiento ambiental y mantenimiento integral.",
+        taxID: "20612233161",
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+51-981-561-681",
+          email: "info@dinamica.pe",
+          contactType: "customer service",
+          areaServed: "PE",
+          availableLanguage: "es",
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "Calle Los Antares 320, Oficina 602, Torre B, Urbanización La Arbolada",
+          addressLocality: "Santiago de Surco",
+          addressRegion: "Lima",
+          addressCountry: "PE",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: "https://dinamica.pe/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Nosotros",
+            item: "https://dinamica.pe/nosotros/",
+          },
+        ],
+      },
+    ],
   };
 
   return (
@@ -57,8 +79,16 @@ export default function NosotrosPage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-gray-500 flex items-center gap-2">
+            <Link href="/" className="hover:text-primary transition">Inicio</Link>
+            <span>/</span>
+            <span className="font-semibold text-gray-800">Nosotros</span>
+          </nav>
+        </div>
+
         {/* Hero Section */}
-        <section className="bg-white py-16 lg:py-24">
+        <section className="bg-white py-14 lg:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
             <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary mb-4">
               RUC: 20612233161

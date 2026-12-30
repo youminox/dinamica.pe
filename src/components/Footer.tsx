@@ -1,15 +1,16 @@
 "use client";
 
+import Link from "next/link";
 import { content } from "@/content/content";
 
 export default function Footer() {
   return (
     <footer className="border-t border-gray-200 bg-white py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-4 lg:gap-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
           {/* Brand Column */}
           <div>
-            <a href="/" className="inline-flex items-center gap-2">
+            <Link href="/" className="inline-flex items-center gap-2">
               <picture>
                 <source srcSet="/logo-dinamica.webp" type="image/webp" />
                 <img
@@ -21,67 +22,149 @@ export default function Footer() {
                   loading="lazy"
                 />
               </picture>
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-gray">
               {content.company.slogan}. Especialistas en oficinas corporativas, embajadas, colegios y almacenes en todo el Perú.
             </p>
           </div>
 
-          {/* Navegación */}
+          {/* Servicios Principales */}
           <div>
             <h3 className="mb-4 text-xs font-extrabold text-brand-black uppercase tracking-wider">
-              Navegación y Servicios
+              Servicios Principales
             </h3>
             <ul className="space-y-2.5 text-sm text-brand-gray">
               <li>
-                <a
+                <Link
+                  href="/servicios/"
+                  className="font-semibold text-primary transition-colors hover:text-primary-dark"
+                >
+                  Todos nuestros servicios
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/servicios/limpieza-para-empresas/"
                   className="transition-colors hover:text-primary"
                 >
                   Limpieza para Oficinas y Empresas
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/servicios/saneamiento-ambiental/"
                   className="transition-colors hover:text-primary"
                 >
                   Saneamiento Ambiental y Desinfección
-                </a>
+                </Link>
               </li>
               <li>
-                <a
+                <Link
                   href="/servicios/mantenimiento-integral/"
                   className="transition-colors hover:text-primary"
                 >
                   Mantenimiento Integral
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/brochure/"
-                  className="transition-colors hover:text-primary"
-                >
-                  Brochure Corporativo
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/blog/"
-                  className="transition-colors hover:text-primary"
-                >
-                  Blog y Guías de Limpieza
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Datos de la Empresa */}
+          {/* Servicios Especializados */}
           <div>
             <h3 className="mb-4 text-xs font-extrabold text-brand-black uppercase tracking-wider">
-              Datos de la Empresa
+              Servicios Especializados
             </h3>
-            <div className="space-y-2.5 text-sm text-brand-gray">
+            <ul className="space-y-2.5 text-sm text-brand-gray">
+              <li>
+                <Link
+                  href="/servicios/fumigacion-y-desinfeccion-de-oficinas/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Fumigación DIGESA de Oficinas
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/limpieza-y-desinfeccion-de-cisternas-y-reservorios/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Cisternas y Reservorios de Agua
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/lavado-de-alfombras-y-sillas-de-oficina/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Lavado de Alfombras y Sillas
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/limpieza-de-vidrios-y-fachadas-en-altura/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Vidrios y Fachadas en Altura
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/servicios/outsourcing-personal-de-limpieza-empresas/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Outsourcing de Personal MTPE
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Empresa */}
+          <div>
+            <h3 className="mb-4 text-xs font-extrabold text-brand-black uppercase tracking-wider">
+              Empresa
+            </h3>
+            <ul className="space-y-2.5 text-sm text-brand-gray">
+              <li>
+                <Link
+                  href="/nosotros/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Sobre Nosotros
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/brochure/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Brochure Corporativo
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Blog y Guías de Limpieza
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contacto/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Contacto y Cotizaciones
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Datos de la Empresa y Sede */}
+          <div>
+            <h3 className="mb-4 text-xs font-extrabold text-brand-black uppercase tracking-wider">
+              Sede y Contacto
+            </h3>
+            <div className="space-y-2 text-sm text-brand-gray">
               <p className="font-bold text-brand-black">
                 {content.company.legalName}
               </p>
@@ -90,7 +173,6 @@ export default function Footer() {
                 {content.company.ruc}
               </p>
               <p>
-                <span className="font-semibold text-brand-black">Email:</span>{" "}
                 <a
                   href={`mailto:${content.company.email}`}
                   className="font-medium text-primary hover:underline"
@@ -99,9 +181,6 @@ export default function Footer() {
                 </a>
               </p>
               <p>
-                <span className="font-semibold text-brand-black">
-                  Teléfono / WhatsApp:
-                </span>{" "}
                 <a
                   href={`https://wa.me/${content.company.whatsapp}`}
                   target="_blank"
@@ -111,24 +190,9 @@ export default function Footer() {
                   {content.company.phone}
                 </a>
               </p>
-            </div>
-          </div>
-
-          {/* Ubicación */}
-          <div>
-            <h3 className="mb-4 text-xs font-extrabold text-brand-black uppercase tracking-wider">
-              Sede Corporativa
-            </h3>
-            <p className="text-sm leading-relaxed text-brand-gray">
-              {content.company.address}.
-            </p>
-            <div className="mt-4">
-              <a
-                href="/contacto/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-dark"
-              >
-                Ver mapa y contacto →
-              </a>
+              <p className="text-xs leading-relaxed pt-1">
+                {content.company.address}.
+              </p>
             </div>
           </div>
         </div>
@@ -139,136 +203,136 @@ export default function Footer() {
             <span className="font-bold text-brand-black uppercase tracking-wider">
               Distritos de Lima:
             </span>
-            <a
+            <Link
               href="/blog/servicio-de-limpieza-de-oficinas-en-santiago-de-surco/"
               className="transition-colors hover:text-primary"
             >
               Santiago de Surco
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-corporativas-en-san-isidro/"
               className="transition-colors hover:text-primary"
             >
               San Isidro
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/empresa-de-limpieza-para-oficinas-y-locales-en-miraflores/"
               className="transition-colors hover:text-primary"
             >
               Miraflores
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-y-centros-medicos-en-san-borja/"
               className="transition-colors hover:text-primary"
             >
               San Borja
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/servicio-de-limpieza-para-empresas-y-colegios-en-la-molina/"
               className="transition-colors hover:text-primary"
             >
               La Molina
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-edificios-corporativos-y-oficinas-en-magdalena/"
               className="transition-colors hover:text-primary"
             >
               Magdalena del Mar
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-y-edificios-comerciales-en-lince/"
               className="transition-colors hover:text-primary"
             >
               Lince
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/servicio-de-limpieza-para-instituciones-y-oficinas-en-jesus-maria/"
               className="transition-colors hover:text-primary"
             >
               Jesús María
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-centros-comerciales-e-institutos-en-san-miguel/"
               className="transition-colors hover:text-primary"
             >
               San Miguel
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-sedes-corporativas-e-industriales-en-cercado-de-lima/"
               className="transition-colors hover:text-primary"
             >
               Cercado de Lima
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-industrial-y-de-oficinas-en-chorrillos-y-lurin/"
               className="transition-colors hover:text-primary"
             >
               Chorrillos y Lurín
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-industrial-y-de-oficinas-administrativas-en-ate/"
               className="transition-colors hover:text-primary"
             >
               Ate
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-logisticas-y-almacenes-en-el-callao/"
               className="transition-colors hover:text-primary"
             >
               Callao
-            </a>
+            </Link>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-xs text-brand-gray">
             <span className="font-bold text-brand-black uppercase tracking-wider">
               Ciudades del Perú:
             </span>
-            <a
+            <Link
               href="/blog/servicio-de-limpieza-de-oficinas-y-empresas-en-arequipa/"
               className="transition-colors hover:text-primary"
             >
               Arequipa
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/empresa-de-limpieza-para-oficinas-e-industrias-en-trujillo/"
               className="transition-colors hover:text-primary"
             >
               Trujillo
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-corporativas-y-contratistas-mineros-en-huaraz/"
               className="transition-colors hover:text-primary"
             >
               Huaraz
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/servicio-de-limpieza-para-empresas-agroindustriales-y-oficinas-en-ica/"
               className="transition-colors hover:text-primary"
             >
               Ica
-            </a>
+            </Link>
             <span>·</span>
-            <a
+            <Link
               href="/blog/limpieza-de-oficinas-y-empresas-en-piura-saneamiento-y-mantenimiento/"
               className="transition-colors hover:text-primary"
             >
               Piura
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -277,13 +341,13 @@ export default function Footer() {
           <p className="text-xs text-brand-gray">{content.footer.copyright}</p>
           <div className="flex flex-wrap justify-center gap-5">
             {content.footer.links.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="text-xs font-medium text-brand-gray transition-colors hover:text-primary"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

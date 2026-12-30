@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { content } from "@/content/content";
 
 export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
@@ -26,7 +27,7 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between lg:h-20">
           {/* Official Header Logo (6.png) */}
-          <a href="/" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group">
             <picture>
               <source srcSet="/logo-dinamica.webp" type="image/webp" />
               <img
@@ -37,7 +38,7 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
                 className="h-9 w-auto sm:h-10 lg:h-12 transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </picture>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav
@@ -45,13 +46,13 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
             aria-label="Navegación principal"
           >
             {content.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="relative text-sm font-semibold text-brand-gray transition-colors hover:text-primary after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:bg-primary after:transition-all hover:after:w-full"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
 
             {onOpenQuote ? (
@@ -63,13 +64,13 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
                 Cotizar Ahora
               </button>
             ) : (
-              <a
+              <Link
                 href="/contacto/"
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-primary to-primary-dark px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all hover:shadow-lg hover:shadow-primary/35 hover:-translate-y-0.5"
               >
                 <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
                 Cotizar Ahora
-              </a>
+              </Link>
             )}
           </nav>
 
@@ -115,14 +116,14 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
       >
         <nav className="space-y-1 px-4 py-4" aria-label="Menú móvil">
           {content.nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={handleNavClick}
               className="block rounded-lg px-4 py-3 text-sm font-semibold text-brand-gray transition-colors hover:bg-light-bg hover:text-primary"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           {onOpenQuote ? (
             <button
@@ -135,13 +136,13 @@ export default function Header({ onOpenQuote }: { onOpenQuote?: () => void }) {
               Cotizar Ahora con IA
             </button>
           ) : (
-            <a
+            <Link
               href="/contacto/"
               onClick={handleNavClick}
               className="mt-2 block w-full rounded-xl bg-gradient-to-r from-primary to-primary-dark px-4 py-3 text-center text-sm font-semibold text-white shadow-md"
             >
               Cotizar Ahora
-            </a>
+            </Link>
           )}
         </nav>
       </div>
