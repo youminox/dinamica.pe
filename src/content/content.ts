@@ -366,11 +366,11 @@ export const content = {
     // ──────────────────────────────────────────────
     seo: {
         title:
-            "DINÁMICA | Servicio de Limpieza para Oficinas y Empresas en Perú",
+            "DINÁMICA | Empresa de Limpieza para Oficinas en Lima y Perú",
         description:
-            "DINAMICA SERVICIO DE LIMPIEZA SAC (RUC 20612233161): Expertos en servicio de limpieza profesional para oficinas, edificios corporativos, embajadas, colegios y almacenes en Lima y todo el Perú. Saneamiento ambiental y desinfección.",
+            "Empresa DINÁMICA (RUC 20612233161): Limpieza de oficinas, fumigación DIGESA y mantenimiento comercial en Lima y Perú. Personal en planilla con SCTR. Cotiza hoy.",
         keywords:
-            "servicio de limpieza para oficinas, empresa de limpieza en Lima, limpieza de oficinas Lima, limpieza corporativa Perú, limpieza industrial Perú, saneamiento ambiental Lima, desinfección de oficinas, Dinamica Servicio de Limpieza SAC",
+            "empresa dinamica, servicio de limpieza para oficinas, empresa de limpieza en Lima, limpieza de oficinas Lima, limpieza corporativa Perú, mantenimiento de locales comerciales, saneamiento ambiental Lima, Dinamica Servicio de Limpieza SAC",
         ogImage: "/hero-image.png",
     },
 };

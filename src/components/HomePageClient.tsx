@@ -43,6 +43,11 @@ const SPECIALIZED_SERVICES = [
     href: "/servicios/outsourcing-personal-de-limpieza-empresas/",
     desc: "Intermediación laboral MTPE (RENEEIL), planilla 100% PLAME y reemplazo garantizado en < 2h.",
   },
+  {
+    title: "Mantenimiento de Locales y Retail",
+    href: "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+    desc: "Atención nocturna en malls, tiendas, agencias y showrooms con SCTR e inspección ITSE/INDECI.",
+  },
 ];
 
 const FEATURED_DISTRICTS = [
@@ -127,22 +132,22 @@ export default function HomePageClient() {
               ))}
               <Link
                 href="/servicios/"
-                className="group flex flex-col justify-between rounded-2xl bg-gradient-to-br from-primary-dark to-primary p-6 text-white transition hover:shadow-xl"
+                className="group sm:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-gradient-to-br from-primary-dark to-primary p-6 text-white transition hover:shadow-xl"
               >
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-accent">
                     Catálogo completo
                   </span>
-                  <h3 className="mt-2 text-lg font-extrabold">
+                  <h3 className="mt-1 text-lg font-extrabold">
                     Explora todos nuestros servicios corporativos
                   </h3>
-                  <p className="mt-2 text-sm text-blue-100 leading-relaxed">
+                  <p className="mt-1 text-sm text-blue-100 leading-relaxed">
                     Conoce nuestras modalidades de contratación, requisitos legales y nuestra trayectoria en{" "}
                     <span className="underline">Nosotros</span> y{" "}
                     <span className="underline">Contacto</span>.
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-accent px-5 py-3 text-sm font-bold text-brand-black">
                   Ir a Servicios →
                 </span>
               </Link>

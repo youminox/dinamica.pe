@@ -209,6 +209,26 @@ const nextConfig: NextConfig = {
         "/productos-de-limpieza-recomendados/productos-de-limpieza-mas-efectivos-para-banos-publicos/",
         "/blog/como-limpiar-banos-corporativos-para-mantener-oficinas-impecables/",
       ],
+      [
+        "/mantenimiento-de-espacios-comerciales/importancia-de-un-buen-mantenimiento-en-plazas-comerciales/",
+        "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      ],
+      [
+        "/mantenimiento-de-espacios-comerciales/checklist-esencial-para-el-mantenimiento-de-oficinas-comerciales/",
+        "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      ],
+      [
+        "/mantenimiento-de-espacios-comerciales/como-asegurar-el-mantenimiento-perfecto-de-banos-de-centros-comerciales-2/",
+        "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      ],
+      [
+        "/productos-de-limpieza-recomendados/que-producto-de-limpieza-usar-para-locales-comerciales-2/",
+        "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      ],
+      [
+        "/productos-de-limpieza-recomendados/productos-caseros-recomendados-para-limpiar-locales-comerciales/",
+        "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      ],
     ];
 
     const legacyHighValueRedirects = rawLegacyHighValueRedirects

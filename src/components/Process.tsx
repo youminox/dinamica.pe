@@ -200,7 +200,7 @@ export default function Process() {
                 />
                 <img
                   src={steps[activeStep].image}
-                  alt={steps[activeStep].title}
+                  alt={`Paso ${steps[activeStep].number}: ${steps[activeStep].title} — Servicio de limpieza corporativa DINÁMICA`}
                   width={640}
                   height={360}
                   loading="lazy"

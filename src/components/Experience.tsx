@@ -168,7 +168,7 @@ export default function Experience() {
                 />
                 <img
                   src={activeData.image}
-                  alt={activeData.title}
+                  alt={`${activeData.title} — Servicio de limpieza y mantenimiento DINÁMICA en Lima y Perú`}
                   width={640}
                   height={360}
                   loading="lazy"
@@ -232,7 +232,7 @@ export default function Experience() {
                   />
                   <img
                     src={data.image}
-                    alt={data.title}
+                    alt={`${data.title} — Servicio de limpieza y mantenimiento DINÁMICA en Lima y Perú`}
                     width={480}
                     height={360}
                     loading="lazy"

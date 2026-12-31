@@ -49,15 +49,33 @@ export default function SpecializedServicePage({
   data: SpecializedServiceData;
 }) {
   const canonicalUrl = `https://dinamica.pe/servicios/${data.slug}/`;
+  const imageUrl = `https://dinamica.pe${data.image}`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "ImageObject",
+        "@id": `${canonicalUrl}#primaryimage`,
+        url: imageUrl,
+        contentUrl: imageUrl,
+        name: data.h1,
+        caption: data.imageAlt,
+        contentLocation: {
+          "@type": "Place",
+          name: "Lima, Perú",
+        },
+        creator: { "@id": "https://dinamica.pe/#organization" },
+        creditText: "DINÁMICA Servicio de Limpieza SAC",
+        copyrightNotice: "© DINAMICA SERVICIO DE LIMPIEZA SAC",
+        acquireLicensePage: "https://dinamica.pe/contacto/",
+      },
       {
         "@type": "Service",
         name: data.h1,
         serviceType: data.serviceType,
         url: canonicalUrl,
         description: data.serviceDescription,
+        image: { "@id": `${canonicalUrl}#primaryimage` },
         provider: {
           "@type": "LocalBusiness",
           "@id": "https://dinamica.pe/#organization",

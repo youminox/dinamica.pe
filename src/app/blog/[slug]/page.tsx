@@ -156,13 +156,42 @@ export default async function BlogSlugPage({ params }: Props) {
     },
   };
 
+  const absoluteImageUrl = `https://dinamica.pe${post.imageUrl}`;
+  const locationLabel = post.districtName
+    ? post.categorySlug === "ciudades-del-peru"
+      ? `${post.districtName}, Perú`
+      : `${post.districtName}, Lima, Perú`
+    : "Lima, Perú";
+  const imageAltText = post.districtName
+    ? `${post.title} — DINÁMICA en ${post.districtName}`
+    : `${post.title} — DINÁMICA Perú`;
+
+  const imageObjectNode = {
+    "@type": "ImageObject",
+    "@id": `${canonicalUrl}#primaryimage`,
+    url: absoluteImageUrl,
+    contentUrl: absoluteImageUrl,
+    name: post.title,
+    caption: imageAltText,
+    contentLocation: {
+      "@type": "Place",
+      name: locationLabel,
+    },
+    creator: { "@id": "https://dinamica.pe/#organization" },
+    creditText: "DINÁMICA Servicio de Limpieza SAC",
+    copyrightNotice: "© DINAMICA SERVICIO DE LIMPIEZA SAC",
+    acquireLicensePage: "https://dinamica.pe/contacto/",
+  };
+
   const geoGraph = post.districtName
     ? [
+        imageObjectNode,
         {
           "@type": "Service",
           name: post.title,
           url: canonicalUrl,
           description: post.excerpt,
+          image: { "@id": `${canonicalUrl}#primaryimage` },
           provider: {
             "@type": "LocalBusiness",
             "@id": "https://dinamica.pe/#organization",
@@ -171,10 +200,7 @@ export default async function BlogSlugPage({ params }: Props) {
           },
           areaServed: {
             "@type": "AdministrativeArea",
-            name:
-              post.categorySlug === "ciudades-del-peru"
-                ? `${post.districtName}, Perú`
-                : `${post.districtName}, Lima, Perú`,
+            name: locationLabel,
           },
           serviceType: `Servicio de Limpieza de Oficinas y Empresas en ${post.districtName}`,
           offers: {
@@ -189,6 +215,7 @@ export default async function BlogSlugPage({ params }: Props) {
           url: canonicalUrl,
           name: post.title,
           description: post.excerpt,
+          primaryImageOfPage: { "@id": `${canonicalUrl}#primaryimage` },
           datePublished: post.publishedAt,
           dateModified: modifiedDate,
           inLanguage: "es-PE",
@@ -196,7 +223,7 @@ export default async function BlogSlugPage({ params }: Props) {
         breadcrumbNode,
         ...(faqNode ? [faqNode] : []),
       ]
-    : [blogPostingNode, breadcrumbNode, ...(faqNode ? [faqNode] : [])];
+    : [imageObjectNode, blogPostingNode, breadcrumbNode, ...(faqNode ? [faqNode] : [])];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -291,7 +318,7 @@ export default async function BlogSlugPage({ params }: Props) {
               <div className="mt-8 overflow-hidden rounded-2xl border border-gray-100 shadow-md">
                 <Image
                   src={post.imageUrl}
-                  alt={post.title}
+                  alt={imageAltText}
                   width={1200}
                   height={675}
                   priority

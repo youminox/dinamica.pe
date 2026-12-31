@@ -46,6 +46,12 @@ export default function ServiciosPage() {
       badge: "MTPE / RENEEIL",
       desc: "Tercerización formal con personal 100% en planilla PLAME, SCTR, Vida Ley, pólizas RC/Deshonestidad y retén en menos de 2 horas.",
     },
+    {
+      title: "Mantenimiento de Locales y Retail",
+      href: "/servicios/mantenimiento-de-locales-comerciales-y-retail/",
+      badge: "Malls · Nocturno · ITSE",
+      desc: "Mantenimiento preventivo y correctivo para tiendas retail, franquicias, agencias bancarias y módulos en centros comerciales.",
+    },
   ];
 
   const jsonLd = {

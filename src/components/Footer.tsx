@@ -115,6 +115,14 @@ export default function Footer() {
                   Outsourcing de Personal MTPE
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/servicios/mantenimiento-de-locales-comerciales-y-retail/"
+                  className="transition-colors hover:text-primary"
+                >
+                  Mantenimiento de Locales Retail
+                </Link>
+              </li>
             </ul>
           </div>
 

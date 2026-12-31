@@ -30,46 +30,90 @@ export const metadata: Metadata = {
 
 const serviceData = content.services[0];
 
+const FAQS = [
+  {
+    question: "¿Qué incluye el servicio mensual de limpieza para oficinas y empresas?",
+    answer:
+      "Operarios 100% en planilla general con SCTR Salud y Pensión, Seguro Vida Ley, uniformes, fotocheck, EPP, supervisión presencial con checklist digital y reemplazo garantizado de retenes ante inasistencias. También puede incluir insumos DIGESA, consumibles de baño y maquinaria silenciosa HEPA.",
+  },
+  {
+    question: "¿Atienden oficinas pequeñas o solo edificios corporativos grandes?",
+    answer:
+      "Atendemos desde oficinas medianas con personal part-time (4 horas) o frecuencia interdiaria hasta edificios empresariales Clase A+, call centers, embajadas y universidades con cuadrillas completas en varios turnos.",
+  },
+  {
+    question: "¿Cómo garantizan el cumplimiento legal ante SUNAFIL y SUNAT?",
+    answer:
+      "Cada mes entregamos el dossier laboral y tributario verificable con PDT PLAME, boletas de pago, abonos bancarios, pólizas SCTR y Vida Ley vigentes, antecedentes del personal y factura electrónica con detracción SPOT (12%).",
+  },
+];
+
 export default function LimpiezaParaEmpresasPage() {
-  const schema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Service",
-      name: "Servicio de Limpieza para Oficinas y Empresas",
-      url: "https://dinamica.pe/servicios/limpieza-para-empresas/",
-      provider: {
-        "@type": "Organization",
-        name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
-        url: "https://dinamica.pe",
+  const canonicalUrl = "https://dinamica.pe/servicios/limpieza-para-empresas/";
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ImageObject",
+        "@id": `${canonicalUrl}#primaryimage`,
+        url: "https://dinamica.pe/servicio-limpieza.jpg",
+        contentUrl: "https://dinamica.pe/servicio-limpieza.jpg",
+        name: "Servicio de Limpieza para Oficinas y Empresas en Lima",
+        caption:
+          "Servicio de Limpieza Profesional para Oficinas y Empresas en Lima — DINÁMICA",
+        contentLocation: { "@type": "Place", name: "Lima, Perú" },
+        creator: { "@id": "https://dinamica.pe/#organization" },
+        creditText: "DINÁMICA Servicio de Limpieza SAC",
+        copyrightNotice: "© DINAMICA SERVICIO DE LIMPIEZA SAC",
+        acquireLicensePage: "https://dinamica.pe/contacto/",
       },
-      description: serviceData.description,
-      areaServed: "Lima, Perú",
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Inicio",
-          item: "https://dinamica.pe/",
+      {
+        "@type": "Service",
+        name: "Servicio de Limpieza para Oficinas y Empresas",
+        url: canonicalUrl,
+        image: { "@id": `${canonicalUrl}#primaryimage` },
+        provider: {
+          "@type": "LocalBusiness",
+          "@id": "https://dinamica.pe/#organization",
+          name: "DINAMICA SERVICIO DE LIMPIEZA SAC",
+          url: "https://dinamica.pe/",
         },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Servicios",
-          item: "https://dinamica.pe/servicios/",
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Limpieza para Oficinas y Empresas",
-          item: "https://dinamica.pe/servicios/limpieza-para-empresas/",
-        },
-      ],
-    },
-  ];
+        description: serviceData.description,
+        areaServed: "Lima, Perú",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Inicio",
+            item: "https://dinamica.pe/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Servicios",
+            item: "https://dinamica.pe/servicios/",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Limpieza para Oficinas y Empresas",
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  };
 
   return (
     <>
@@ -272,6 +316,24 @@ export default function LimpiezaParaEmpresasPage() {
               <Link href="/servicios/lavado-de-alfombras-y-sillas-de-oficina/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Lavado de Alfombras y Sillas</Link>
               <Link href="/servicios/limpieza-de-vidrios-y-fachadas-en-altura/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Vidrios y Fachadas en Altura</Link>
               <Link href="/servicios/outsourcing-personal-de-limpieza-empresas/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Outsourcing de Personal MTPE</Link>
+              <Link href="/servicios/mantenimiento-de-locales-comerciales-y-retail/" className="rounded-full bg-primary/10 px-4 py-2 font-semibold text-primary hover:bg-primary hover:text-white transition">Mantenimiento de Locales Retail</Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Preguntas Frecuentes */}
+        <section className="bg-gray-50 py-14">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">
+              Preguntas Frecuentes
+            </h2>
+            <div className="space-y-4">
+              {FAQS.map((faq, i) => (
+                <div key={i} className="rounded-2xl border border-gray-200 bg-white p-6">
+                  <h3 className="font-bold text-gray-900">{faq.question}</h3>
+                  <p className="mt-2 text-sm text-gray-600 leading-relaxed">{faq.answer}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
